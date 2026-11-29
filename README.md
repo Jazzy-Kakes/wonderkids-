@@ -1,2 +1,2 @@
-# wonderkids-
+# wonderkids
 WONDERKIDS - Little minds. Limitless possibilities.
