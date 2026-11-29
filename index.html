@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#7b61c9">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="WONDERKIDS">
+<link rel="manifest" href="manifest.json">
+<title>WONDERKIDS</title>
+<style>
+:root{--purple:#7960c8;--deep:#4e3b91;--pink:#ff9dbb;--mint:#9fe3d1;--yellow:#ffdb7d;--ink:#332b4b;--paper:#fffaf2}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#f5edff,#fff8ee 55%,#eafaf6);font-family:ui-rounded,"Trebuchet MS",system-ui,sans-serif;color:var(--ink);min-height:100vh}
+header{padding:calc(16px + env(safe-area-inset-top)) 18px 14px;display:flex;align-items:center;justify-content:space-between;background:#ffffffb8;backdrop-filter:blur(12px);position:sticky;top:0;z-index:5;border-bottom:1px solid #ffffff}
+.brand{font-weight:1000;letter-spacing:1.5px;color:var(--deep);font-size:20px}.brand span{color:#f18aac}.pill{border:0;border-radius:99px;padding:9px 13px;background:#eee8ff;color:var(--deep);font-weight:800}
+main{max-width:760px;margin:auto;padding:18px 16px 100px}.screen{display:none}.screen.active{display:block}
+h1{font-size:clamp(28px,7vw,42px);line-height:1.05;margin:8px 0 12px;color:var(--deep)}h2{font-size:23px;color:var(--deep);margin:8px 0}p{line-height:1.5}
+.hero{background:linear-gradient(135deg,#d9ceff,#ffe0ec);border-radius:28px;padding:24px 20px;text-align:center;box-shadow:0 12px 28px #6c51a31c}
+.mascot{font-size:74px;line-height:1.2}.sub{color:#665d79;font-size:14px}
+.btn{border:0;border-radius:16px;background:var(--purple);color:white;padding:14px 18px;font-size:16px;font-weight:850;box-shadow:0 5px 0 #55439c;cursor:pointer}.btn.secondary{background:white;color:var(--deep);box-shadow:0 4px 0 #ded6f2}.btn.small{padding:10px 13px;font-size:14px}
+.actions{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:18px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.card{background:#ffffffdb;border:1px solid #fff;border-radius:22px;padding:16px;box-shadow:0 7px 22px #6b55921a}
+.choice{font-size:42px;display:block;margin-bottom:6px}.choice-card{cursor:pointer;text-align:center;border:2px solid transparent}.choice-card.selected{border-color:var(--purple);background:#f1edff}
+.row{display:flex;align-items:center;gap:12px}.avatar{width:94px;height:110px;border-radius:28px;background:#f6eaff;display:grid;place-items:center;font-size:58px;flex-shrink:0}
+label{display:block;font-weight:800;margin:15px 0 7px}input,select{width:100%;padding:13px;border:1px solid #d9d0ec;border-radius:13px;font:inherit;background:white;color:var(--ink)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}.chip{border:1px solid #d8cfee;background:white;border-radius:99px;padding:9px 12px;font-weight:700;cursor:pointer}.chip.selected{background:#e8e0ff;border-color:var(--purple)}
+.bottomnav{position:fixed;bottom:0;left:0;right:0;background:#fffefaed;backdrop-filter:blur(12px);display:flex;justify-content:space-around;padding:10px 5px calc(10px + env(safe-area-inset-bottom));border-top:1px solid #e9e1f5;z-index:6}
+.bottomnav button{border:0;background:none;color:#756b8d;font-weight:800;font-size:12px;padding:5px}.bottomnav button span{display:block;font-size:22px;margin-bottom:2px}
+.progress{height:12px;background:#eee8f8;border-radius:99px;overflow:hidden}.progress i{display:block;width:35%;height:100%;background:linear-gradient(90deg,#9de2cf,#7b61c9);border-radius:99px}
+.story{background:linear-gradient(145deg,#fff1d5,#f1eaff);border-radius:24px;padding:18px}.story p{font-size:17px;line-height:1.7}
+footer{text-align:center;color:#8a819b;font-size:12px;margin-top:25px}
+@media(min-width:600px){main{padding-top:28px}.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header><div class="brand">WONDER<span>KIDS</span> ✦</div><button class="pill" onclick="show('profiles')">Family</button></header>
+<main>
+<section id="welcome" class="screen active">
+ <div class="hero">
+  <div class="mascot">🐉</div>
+  <h1>Little minds.<br>Limitless possibilities.</h1>
+  <p>Big adventures begin with one little wonder.</p>
+  <div class="actions"><button class="btn" onclick="show('profiles')">Let's explore!</button></div>
+ </div>
+ <div class="card" style="margin-top:16px"><h2>Welcome to your learning universe</h2><p>Meet a friendly guide, create your WonderKid, discover new worlds, and star in your very own stories.</p><p class="sub">Prototype preview • Demo information only</p></div>
+</section>
+
+<section id="profiles" class="screen">
+ <h1>Who's exploring today?</h1><p class="sub">Choose a demo profile or create a pretend one to try the experience.</p>
+ <div id="profileList" class="grid"></div>
+ <div class="card" style="margin-top:14px">
+  <h2>Create a demo WonderKid</h2>
+  <label for="childName">First name or nickname</label><input id="childName" maxlength="18" placeholder="e.g. Sunny">
+  <label for="childAge">Age range</label><select id="childAge"><option>3–4</option><option>5–6</option><option>7</option></select>
+  <div class="actions"><button class="btn" onclick="addChild()">Create demo profile</button></div>
+ </div>
+</section>
+
+<section id="guide" class="screen">
+ <h1>Meet your Wonder Guide!</h1><p class="sub">Choose a friendly companion for your adventures.</p>
+ <div class="grid" id="guideGrid"></div>
+ <div class="actions"><button class="btn" onclick="show('creator')">Next: create my character</button></div>
+</section>
+
+<section id="creator" class="screen">
+ <h1>Make your WonderKid</h1><p class="sub">Mix and match a look that feels like you.</p>
+ <div class="card">
+  <div class="row"><div class="avatar" id="avatarPreview">🧒🏽</div><div><h2 id="previewName">Your WonderKid</h2><p class="sub">Your character can be changed anytime.</p></div></div>
+  <label>Skin tone</label><div class="chips" id="skinChoices"></div>
+  <label>Hair style</label><div class="chips" id="hairChoices"></div>
+  <label>Outfit</label><div class="chips" id="outfitChoices"></div>
+  <label>Accessories & representation</label><div class="chips" id="accessoryChoices"></div>
+  <div class="actions"><button class="btn" onclick="saveAvatar()">Save my WonderKid</button></div>
+ </div>
+ <p class="sub">This demo uses emoji previews. The production app will use original illustrated avatar artwork and a much wider set of choices.</p>
+</section>
+
+<section id="home" class="screen">
+ <div class="hero">
+  <div class="mascot" id="homeGuide">🐉</div>
+  <h1 id="hello">Hello, WonderKid!</h1>
+  <p>Ready for a brand-new adventure?</p>
+ </div>
+ <div class="card" style="margin-top:14px"><div class="row"><div class="avatar" id="homeAvatar">🧒🏽</div><div style="flex:1"><h2 id="homeName">My learning journey</h2><p class="sub" id="homeAge">Age group</p><div class="progress"><i></i></div><p class="sub">Adventure progress • demo</p></div></div></div>
+ <h2>Choose a world</h2>
+ <div class="grid">
+  <div class="card choice-card" onclick="show('activity')"><span class="choice">📚</span><b>Word Wonderland</b><p class="sub">Letters & sounds</p></div>
+  <div class="card choice-card" onclick="show('activity')"><span class="choice">🔢</span><b>Number Nation</b><p class="sub">Counting & puzzles</p></div>
+  <div class="card choice-card" onclick="show('activity')"><span class="choice">🔭</span><b>Discovery Planet</b><p class="sub">Science & nature</p></div>
+  <div class="card choice-card" onclick="show('stories')"><span class="choice">✨</span><b>My Wonder Stories</b><p class="sub">You're the hero</p></div>
+ </div>
+</section>
+
+<section id="activity" class="screen">
+ <h1>Star-counting challenge</h1><p class="sub">A little practice makes big discoveries.</p>
+ <div class="card" style="text-align:center"><div style="font-size:54px">⭐ ⭐ ⭐</div><h2 id="question">How many stars can you count?</h2><div class="grid"><button class="btn secondary" onclick="answer(2)">2</button><button class="btn secondary" onclick="answer(3)">3</button><button class="btn secondary" onclick="answer(4)">4</button></div><p id="feedback" aria-live="polite"></p></div>
+</section>
+
+<section id="stories" class="screen">
+ <h1>My Wonder Stories</h1><p class="sub">Original adventures starring your WonderKid.</p>
+ <div class="story">
+  <div style="font-size:48px;text-align:center">🌙 🗝️ 🐢</div>
+  <h2 id="storyTitle">The Moonlight Map</h2>
+  <p id="storyText">One evening, a tiny silver map floated down from the sky and landed beside your window. It shimmered whenever you took a brave step...</p>
+  <p id="storyGuide">Your Wonder Guide is waiting to explore with you!</p>
+  <div class="actions"><button class="btn" onclick="nextStory()">Choose what happens next</button></div>
+  <p id="storyChoice" class="sub" aria-live="polite"></p>
+ </div>
+ <p class="sub">Demo story template. The finished product will include original, educator-reviewed stories with illustrated scenes and branching choices.</p>
+</section>
+
+<section id="parent" class="screen">
+ <h1>Grown-up corner</h1>
+ <div class="card"><h2>Family settings preview</h2><p>In the full app, parents will manage child profiles, voice choices, privacy settings, learning summaries, and subscriptions here.</p><p class="sub">This prototype does not create accounts or store information on a secure server.</p><button class="btn secondary" onclick="show('profiles')">Switch demo profile</button></div>
+</section>
+<footer>WONDERKIDS • Early interactive prototype • Not for real child data</footer>
+</main>
+<nav class="bottomnav">
+ <button onclick="show('home')"><span>🏡</span>Home</button>
+ <button onclick="show('guide')"><span>🐸</span>Guide</button>
+ <button onclick="show('creator')"><span>🎨</span>Avatar</button>
+ <button onclick="show('stories')"><span>📖</span>Stories</button>
+ <button onclick="show('parent')"><span>🔒</span>Grown-ups</button>
+</nav>
+<script>
+const guides=[["Winnie","🐉","Dragon"],["Frankie","🐸","Frog"],["Dino","🦖","Dinosaur"],["Tilly","🐢","Turtle"],["Ollie","🦉","Owl"],["Poppy","🐼","Panda"]];
+let kids=[{name:"Sunny",age:"5–6",guide:"Winnie",emoji:"🧒🏽",skin:"Medium",hair:"Curly",outfit:"Explorer",accessory:"None"}], current=0;
+let chosenGuide="Winnie", choices={skin:"Medium",hair:"Curly",outfit:"Explorer",accessory:"None"};
+const $=id=>document.getElementById(id);
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));$(id).classList.add('active');if(id==="profiles")renderProfiles();if(id==="guide")renderGuides();if(id==="creator")renderCreator();if(id==="home")renderHome();if(id==="stories")renderStory()}
+function renderProfiles(){$("profileList").innerHTML=kids.map((k,i)=>`<div class="card choice-card" onclick="selectKid(${i})"><span class="choice">${k.emoji}</span><b>${escapeHTML(k.name)}</b><p class="sub">${k.age} • ${k.guide}</p></div>`).join("")}
+function addChild(){let name=$("childName").value.trim();if(!name){alert("Add a demo name first.");return}kids.push({name,age:$("childAge").value,guide:"Winnie",emoji:"🧒🏽",skin:"Medium",hair:"Curly",outfit:"Explorer",accessory:"None"});current=kids.length-1;$("childName").value="";show("guide")}
+function selectKid(i){current=i;chosenGuide=kids[i].guide;choices={skin:kids[i].skin||"Medium",hair:kids[i].hair||"Curly",outfit:kids[i].outfit||"Explorer",accessory:kids[i].accessory||"None"};show("home")}
+function renderGuides(){$("guideGrid").innerHTML=guides.map(([n,e,d])=>`<div class="card choice-card ${chosenGuide===n?'selected':''}" onclick="chosenGuide='${n}';renderGuides()"><span class="choice">${e}</span><b>${n}</b><p class="sub">${d}</p></div>`).join("")}
+function renderCreator(){const k=kids[current];$("previewName").textContent=k.name+"'s WonderKid";const groups={skin:["Light","Medium-light","Medium","Deep","Rich"],hair:["Straight","Wavy","Curly","Coily","Braids","Locs","Short cut"],outfit:["Explorer","Rainbow","Comfy","Royal","Space"],accessory:["None","Glasses","Hearing aids","Headphones","Wheelchair","Backpack"]};Object.entries(groups).forEach(([key,vals])=>{$(key+"Choices").innerHTML=vals.map(v=>`<button class="chip ${choices[key]===v?'selected':''}" onclick="choices.${key}='${v}';renderCreator()">${v}</button>`).join("")});$("avatarPreview").textContent=avatarEmoji();$("previewName").textContent=k.name+"'s WonderKid"}
+function avatarEmoji(){return choices.accessory==="Wheelchair"?"🧑‍🦽":choices.accessory==="Glasses"?"🤓":choices.accessory==="Hearing aids"?"🧒🏻":choices.skin==="Deep"||choices.skin==="Rich"?"🧒🏿":choices.skin==="Light"?"🧒🏻":"🧒🏽"}
+function saveAvatar(){let k=kids[current];Object.assign(k,choices,{guide:chosenGuide,emoji:avatarEmoji()});show("home")}
+function renderHome(){let k=kids[current]||kids[0],g=guides.find(x=>x[0]===k.guide)||guides[0];$("hello").textContent="Hello, "+k.name+"!";$("homeName").textContent=k.name+"'s learning journey";$("homeAge").textContent="Age group "+k.age+" • Your Wonder Guide: "+k.guide;$("homeAvatar").textContent=k.emoji;$("homeGuide").textContent=g[1]}
+function renderStory(){let k=kids[current]||kids[0];let g=guides.find(x=>x[0]===k.guide)||guides[0];$("storyTitle").textContent=k.name+" and the Moonlight Map";$("storyText").textContent="One quiet evening, "+k.name+" spotted a tiny silver map glowing beside the window. It showed a path to a place that appeared only when someone asked a curious question. "+k.name+" tucked the map safely away and called for "+g[0]+", their Wonder Guide."; $("storyGuide").textContent=g[0]+" smiled. “A new mystery is waiting for us, "+k.name+"!”"}
+function nextStory(){$("storyChoice").textContent="You chose to follow the sparkling path! A new scene will unfold in the full story experience."}
+function answer(n){$("feedback").textContent=n===3?"You counted all three stars! Great exploring!":"Good try! Let's count them together: one, two, three!"}
+function escapeHTML(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+renderProfiles();renderGuides();
+</script>
+</body></html>
