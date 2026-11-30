@@ -1,9 +1,8 @@
 {
   "name": "WONDERKIDS",
-  "short_name": "WonderKids",
+  "short_name": "WONDERKIDS",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#f5edff",
-  "theme_color": "#7b61c9",
-  "icons": []
+  "background_color": "#17123c",
+  "theme_color": "#34275f"
 }

@@ -32,19 +32,74 @@ label{display:block;font-weight:800;margin:15px 0 7px}input,select{width:100%;pa
 .story{background:linear-gradient(145deg,#fff1d5,#f1eaff);border-radius:24px;padding:18px}.story p{font-size:17px;line-height:1.7}
 footer{text-align:center;color:#8a819b;font-size:12px;margin-top:25px}
 @media(min-width:600px){main{padding-top:28px}.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* WONDERKIDS V2 welcome experience */
+body.on-welcome{background:#17123c;overflow-x:hidden;color:#fff}
+body.on-welcome header,body.on-welcome .bottomnav{display:none}
+body.on-welcome main{max-width:none;padding:0 0 24px;min-height:100svh}
+#welcome.active{display:flex;min-height:100svh;position:relative;overflow:hidden;flex-direction:column;justify-content:space-between;padding:calc(28px + env(safe-area-inset-top)) 20px calc(28px + env(safe-area-inset-bottom));isolation:isolate;background:radial-gradient(ellipse at 50% 38%,#6654a8 0%,#34275f 48%,#17123c 100%)}
+#welcome:before{content:"";position:absolute;inset:0;z-index:-3;background:radial-gradient(circle at 18% 22%,#fff6b533 0 2px,transparent 3px),radial-gradient(circle at 78% 17%,#fff6b555 0 2px,transparent 3px),radial-gradient(circle at 88% 42%,#fff6b544 0 2px,transparent 3px),radial-gradient(circle at 10% 53%,#fff6b544 0 2px,transparent 3px);background-size:170px 170px,220px 220px,190px 190px,250px 250px;animation:starDrift 18s linear infinite}
+#welcome .welcome-top{position:relative;z-index:2;text-align:center;margin:auto auto 0;max-width:620px}
+#welcome .welcome-kicker{font-size:11px;letter-spacing:4px;text-transform:uppercase;font-weight:900;color:#f7d994;margin:2px 0 10px}
+#welcome .welcome-logo{font-size:clamp(34px,10vw,58px);line-height:1;font-weight:1000;letter-spacing:2px;color:#fff;text-shadow:0 3px 0 #8b70c9,0 7px 22px #09051d99;margin:0}
+#welcome .welcome-logo span{color:#ffd77e}
+#welcome .welcome-tag{font-size:clamp(17px,4.6vw,22px);font-weight:850;color:#f7e9ff;margin:12px 0 8px}
+#welcome .welcome-copy{font-size:14px;line-height:1.55;color:#e1d9ff;max-width:340px;margin:0 auto}
+#welcome .kingdom-scene{position:relative;width:100%;max-width:620px;height:clamp(280px,47svh,430px);margin:8px auto 0;flex:none;filter:drop-shadow(0 18px 25px #09051d55)}
+#welcome .scene-sky{position:absolute;inset:0;border-radius:48% 48% 22% 22%/32% 32% 15% 15%;background:linear-gradient(180deg,#8b7acb 0%,#e7a8c6 57%,#ffd38d 100%);overflow:hidden;border:1px solid #ffffff33}
+#welcome .moon{position:absolute;width:54px;height:54px;border-radius:50%;background:#fff0bd;right:13%;top:10%;box-shadow:0 0 28px #fff0bd99}
+#welcome .cloud{position:absolute;width:90px;height:24px;border-radius:50px;background:#fff9f1aa;top:28%;left:8%;filter:blur(.2px)}
+#welcome .cloud:before,.cloud:after{content:"";position:absolute;background:inherit;border-radius:50%;bottom:6px}.cloud:before{width:35px;height:35px;left:15px}.cloud:after{width:28px;height:28px;right:12px}
+#welcome .hill{position:absolute;bottom:-14%;width:75%;height:48%;border-radius:50% 50% 0 0;background:linear-gradient(160deg,#9cc9a9,#4e987d)}
+#welcome .hill.left{left:-14%;transform:rotate(8deg)}#welcome .hill.right{right:-14%;height:43%;background:linear-gradient(160deg,#a8d7ad,#57977b);transform:rotate(-8deg)}
+#welcome .castle{position:absolute;left:50%;bottom:21%;transform:translateX(-50%);width:54%;height:57%;}
+#welcome .castle-main{position:absolute;left:24%;bottom:0;width:52%;height:70%;border:4px solid #fff0d4;border-bottom:0;border-radius:10px 10px 0 0;background:linear-gradient(90deg,#f6d4a4,#fff0c9 48%,#e9b98c);box-shadow:inset -12px 0 #d69a8d55}
+#welcome .castle-main:before{content:"";position:absolute;left:35%;bottom:0;width:30%;height:38%;border-radius:35px 35px 0 0;background:#77568e;border:3px solid #fff0d4;border-bottom:0}
+#welcome .tower{position:absolute;bottom:0;width:28%;height:91%;background:linear-gradient(90deg,#e9b58c,#fff0c9);border:4px solid #fff0d4;border-bottom:0;border-radius:9px 9px 0 0}
+#welcome .tower:before{content:"";position:absolute;left:-15%;top:-27%;width:130%;height:34%;background:#a65d82;clip-path:polygon(50% 0,100% 100%,0 100%);border-bottom:4px solid #ffe9bd}
+#welcome .tower.one{left:0}.tower.two{right:0;height:78%}
+#welcome .flag{position:absolute;top:-29%;left:50%;width:3px;height:30px;background:#fff0d4}.flag:after{content:"";position:absolute;left:2px;top:2px;border-left:0;border-top:7px solid #ffd36e;border-bottom:7px solid transparent;border-right:17px solid transparent}
+#welcome .windows{position:absolute;left:13%;right:13%;top:22%;height:22%;display:flex;justify-content:space-around}.windows i{width:13px;height:20px;border-radius:10px 10px 2px 2px;background:#8b699d;border:2px solid #fff0d4}
+#welcome .path{position:absolute;bottom:-2%;left:50%;transform:translateX(-50%);width:28%;height:37%;background:linear-gradient(90deg,#f6d5a4,#fff0c5,#f6d5a4);clip-path:polygon(35% 0,65% 0,100% 100%,0 100%);opacity:.95}
+#welcome .tree{position:absolute;bottom:17%;font-size:clamp(30px,8vw,48px);filter:drop-shadow(0 5px 4px #315b5a66)}.tree.a{left:12%}.tree.b{right:12%;font-size:clamp(36px,9vw,55px)}
+#welcome .guide-bubble{position:absolute;bottom:9%;left:50%;transform:translateX(-50%);font-size:clamp(45px,12vw,68px);animation:helloBob 2.8s ease-in-out infinite;filter:drop-shadow(0 8px 6px #3b245c66)}
+#welcome .spark{position:absolute;color:#fff5c5;font-size:20px;animation:twinkle 2.2s ease-in-out infinite}.spark.s1{top:20%;left:24%}.spark.s2{top:38%;right:20%;animation-delay:.8s}.spark.s3{top:12%;left:61%;animation-delay:1.2s}
+#welcome .welcome-actions{position:relative;z-index:2;text-align:center;margin:12px auto 0;width:100%;max-width:440px}
+#welcome .welcome-cta{width:min(100%,330px);border:0;border-radius:999px;padding:17px 24px;background:linear-gradient(180deg,#ffe7a4,#ffc65d);color:#52346f;font-size:17px;font-weight:1000;letter-spacing:.5px;box-shadow:0 6px 0 #b87843,0 12px 28px #0b082b66;cursor:pointer;transition:transform .15s}
+#welcome .welcome-cta:active{transform:translateY(4px);box-shadow:0 2px 0 #b87843}
+#welcome .grownup-link{display:block;margin:17px auto 0;background:none;border:0;color:#e7dcff;text-decoration:underline;text-underline-offset:4px;font:700 13px ui-rounded,'Trebuchet MS',system-ui,sans-serif;cursor:pointer}
+#welcome .safe-note{font-size:10px;color:#bcb0e4;margin:15px 0 0}
+@keyframes helloBob{0%,100%{transform:translate(-50%,0) rotate(-3deg)}50%{transform:translate(-50%,-9px) rotate(3deg)}}
+@keyframes twinkle{0%,100%{opacity:.35;transform:scale(.75)}50%{opacity:1;transform:scale(1.2)}}
+@keyframes starDrift{to{background-position:170px 170px,-220px 220px,190px -190px,-250px 250px}}
+@media(min-width:700px){#welcome.active{padding-top:35px}#welcome .kingdom-scene{height:410px}}
+@media(max-height:700px){#welcome .kingdom-scene{height:37svh;min-height:230px}#welcome .welcome-copy{font-size:12px}#welcome .welcome-cta{padding:14px 20px}}
+@media(prefers-reduced-motion:reduce){#welcome *{animation:none!important;transition:none!important}}
+
 </style>
 </head>
 <body>
 <header><div class="brand">WONDER<span>KIDS</span> ✦</div><button class="pill" onclick="show('profiles')">Family</button></header>
 <main>
 <section id="welcome" class="screen active">
- <div class="hero">
-  <div class="mascot">🐉</div>
-  <h1>Little minds.<br>Limitless possibilities.</h1>
-  <p>Big adventures begin with one little wonder.</p>
-  <div class="actions"><button class="btn" onclick="show('profiles')">Let's explore!</button></div>
+ <div class="welcome-top">
+  <p class="welcome-kicker">A magical learning adventure</p>
+  <h1 class="welcome-logo">WONDER<span>KIDS</span> ✦</h1>
+  <p class="welcome-tag">Little minds. Limitless possibilities.</p>
+  <p class="welcome-copy">A whole world of wonder awaits! Meet your magical guide, discover new worlds, and become the hero of your own story.</p>
  </div>
- <div class="card" style="margin-top:16px"><h2>Welcome to your learning universe</h2><p>Meet a friendly guide, create your WonderKid, discover new worlds, and star in your very own stories.</p><p class="sub">Prototype preview • Demo information only</p></div>
+ <div class="kingdom-scene" role="img" aria-label="A colorful storybook kingdom with a castle, rolling green hills, a glowing path, and a friendly dragon guide">
+  <div class="scene-sky"><div class="moon"></div><div class="cloud"></div><span class="spark s1">✦</span><span class="spark s2">✧</span><span class="spark s3">✦</span>
+   <div class="hill left"></div><div class="hill right"></div>
+   <div class="castle"><div class="castle-main"><div class="windows"><i></i><i></i><i></i></div></div><div class="tower one"><span class="flag"></span></div><div class="tower two"><span class="flag"></span></div></div>
+   <div class="path"></div><div class="tree a">🌳</div><div class="tree b">🌲</div><div class="guide-bubble" aria-hidden="true">🐉</div>
+  </div>
+ </div>
+ <div class="welcome-actions">
+  <button class="welcome-cta" onclick="show('profiles')">LET'S EXPLORE! <span aria-hidden="true"> ✨</span></button>
+  <button class="grownup-link" onclick="show('parent')">Grown-ups: sign in / create a family account</button>
+  <p class="safe-note">A playful prototype • Use pretend profiles only</p>
+ </div>
 </section>
 
 <section id="profiles" class="screen">
@@ -129,7 +184,7 @@ const guides=[["Winnie","🐉","Dragon"],["Frankie","🐸","Frog"],["Dino","🦖
 let kids=[{name:"Sunny",age:"5–6",guide:"Winnie",emoji:"🧒🏽",skin:"Medium",hair:"Curly",outfit:"Explorer",accessory:"None"}], current=0;
 let chosenGuide="Winnie", choices={skin:"Medium",hair:"Curly",outfit:"Explorer",accessory:"None"};
 const $=id=>document.getElementById(id);
-function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));$(id).classList.add('active');if(id==="profiles")renderProfiles();if(id==="guide")renderGuides();if(id==="creator")renderCreator();if(id==="home")renderHome();if(id==="stories")renderStory()}
+function show(id){document.body.classList.toggle("on-welcome",id==="welcome");document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));$(id).classList.add('active');if(id==="profiles")renderProfiles();if(id==="guide")renderGuides();if(id==="creator")renderCreator();if(id==="home")renderHome();if(id==="stories")renderStory()}
 function renderProfiles(){$("profileList").innerHTML=kids.map((k,i)=>`<div class="card choice-card" onclick="selectKid(${i})"><span class="choice">${k.emoji}</span><b>${escapeHTML(k.name)}</b><p class="sub">${k.age} • ${k.guide}</p></div>`).join("")}
 function addChild(){let name=$("childName").value.trim();if(!name){alert("Add a demo name first.");return}kids.push({name,age:$("childAge").value,guide:"Winnie",emoji:"🧒🏽",skin:"Medium",hair:"Curly",outfit:"Explorer",accessory:"None"});current=kids.length-1;$("childName").value="";show("guide")}
 function selectKid(i){current=i;chosenGuide=kids[i].guide;choices={skin:kids[i].skin||"Medium",hair:kids[i].hair||"Curly",outfit:kids[i].outfit||"Explorer",accessory:kids[i].accessory||"None"};show("home")}
@@ -142,6 +197,6 @@ function renderStory(){let k=kids[current]||kids[0];let g=guides.find(x=>x[0]===
 function nextStory(){$("storyChoice").textContent="You chose to follow the sparkling path! A new scene will unfold in the full story experience."}
 function answer(n){$("feedback").textContent=n===3?"You counted all three stars! Great exploring!":"Good try! Let's count them together: one, two, three!"}
 function escapeHTML(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-renderProfiles();renderGuides();
+document.body.classList.add("on-welcome");renderProfiles();renderGuides();
 </script>
 </body></html>
